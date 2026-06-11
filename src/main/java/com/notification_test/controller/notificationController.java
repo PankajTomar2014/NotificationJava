@@ -19,26 +19,25 @@ public ResponseEntity<Map<String, Object>> sendNotification(
 		@RequestParam String token,
 		@RequestParam String title,
 		@RequestParam String body) {
-	
 	Map<String, Object> response = new HashMap<>();
-	
 	try {
-		
 		if (token == null || token.length() < 20) {
 			Map<String, Object> error = new HashMap<>();
 			response.put("status", false);
 			response.put("message", "Invalid FCM token");
 			return ResponseEntity.badRequest().body(response);
 		};
-		
-		
 		String result = fcmService.sendNotification(token, title, body);
 		if(result.contains(("Error"))){
 			response.put("status", false);
 			response.put("message", result);
-		}else
-		response.put("status", true);
-		response.put("message", result);
+		}else if(result.contains(("projects/forex-debcc/messages"))){
+			response.put("status", true);
+			response.put("message", "Notification sent successfully.");
+		}else{
+			response.put("status", true);
+			response.put("message", result);
+		};
 		return ResponseEntity.ok(response);
 		
 	}catch (Exception e) {
